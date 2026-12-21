@@ -26,7 +26,8 @@ arguments
     filePath (1,1) string {mustBeFile}
 end
 
-[~, name] = fileparts(filePath);
+[~, name] = fileparts(char(filePath));
+name = char(name);
 lines = splitlines(string(fileread(filePath)));
 n = numel(lines);
 
@@ -156,23 +157,36 @@ if info.Type == "class"
     return
 end
 
-tok = regexp(char(sigText), ...
-    '^function\s*(?:(\[[^\]]*\]|\w+)\s*=\s*)?([\w\.]+)\s*(?:\((.*)\))?', ...
-    'tokens', 'once');
-if isempty(tok)
-    info.Signature = sigText;
-    return
+rest = strtrim(regexprep(char(sigText), '^function\s*', ''));
+iPar = find(rest == '(', 1);
+if isempty(iPar)
+    head = rest;
+    argStr = '';
+else
+    head = rest(1:iPar - 1);
+    argStr = rest(iPar + 1:end);
+    iClose = find(argStr == ')', 1, 'last');
+    if ~isempty(iClose)
+        argStr = argStr(1:iClose - 1);
+    end
 end
-tok(end + 1:3) = {''};
+iEq = find(head == '=', 1);
+if isempty(iEq)
+    outPart = '';
+    fname = strtrim(head);
+else
+    outPart = head(1:iEq - 1);
+    fname = strtrim(head(iEq + 1:end));
+end
 
-outs = string(regexp(regexprep(tok{1}, '[\[\]]', ''), '[^\s,]+', 'match'));
-ins = strtrim(split(string(tok{3}), ","));
+outs = string(regexp(regexprep(outPart, '[\[\]]', ''), '[^\s,]+', 'match'));
+ins = strtrim(split(string(argStr), ","));
 ins = ins(strlength(ins) > 0);
 
 info.Outputs = reshape(outs, 1, []);
 info.Inputs = reshape(ins, 1, []);
 
-sig = string(tok{2}) + "(" + strjoin(info.Inputs, ", ") + ")";
+sig = string(fname) + "(" + strjoin(info.Inputs, ", ") + ")";
 if numel(outs) == 1
     sig = outs + " = " + sig;
 elseif numel(outs) > 1
