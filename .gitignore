@@ -1,0 +1,15 @@
+# MATLAB
+*.asv
+*.autosave
+*.mex*
+slprj/
+codegen/
+# Build output
+release/
+# Generated docs from local experiments
+/docs/
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

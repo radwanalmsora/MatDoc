@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "MatDoc: API documentation generator for MATLAB"
+version: 1.0.0
+date-released: 2026-12-21
+license: MIT
+authors:
+  - family-names: Almsora
+    given-names: Radwan
+repository-code: "https://github.com/YOUR_GITHUB_USERNAME/MatDoc"
