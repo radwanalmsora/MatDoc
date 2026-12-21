@@ -16,3 +16,4 @@ jobs:
         with:
           source-folder: toolbox
           select-by-folder: tests
+          output-detail: verbose
