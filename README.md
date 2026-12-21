@@ -2,7 +2,7 @@
 
 [![MATLAB R2019b+](https://img.shields.io/badge/MATLAB-R2019b%2B-orange.svg)](https://www.mathworks.com/products/matlab.html)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/YOUR_GITHUB_USERNAME/MatDoc/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_GITHUB_USERNAME/MatDoc/actions/workflows/ci.yml)
+[![CI](https://github.com/radwanalmsora/MatDoc/actions/workflows/ci.yml/badge.svg)](https://github.com/radwanalmsora/MatDoc/actions/workflows/ci.yml)
 [![View MatDoc on File Exchange](https://www.mathworks.com/matlabcentral/images/matlab-file-exchange.svg)](https://www.mathworks.com/matlabcentral/fileexchange/FILE_EXCHANGE_ID)
 
 **Generate clean API documentation straight from the help text of your MATLAB code.**
